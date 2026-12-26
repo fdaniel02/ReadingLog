@@ -55,13 +55,10 @@ internal sealed class MainActivity : Activity
         }
     }
 
-    private async void CheckNow()
+    private void CheckNow() => Task.Run(() =>
     {
-        var lines = await Task.Run(() =>
-        {
-            LogCheck.Run(this, "opened");
-            return LogCheck.History(this).Take(HistoryLines).ToList();
-        });
-        _history.Text = string.Join("\n\n", lines);
-    }
+        LogCheck.Run(this, "opened");
+        var text = string.Join("\n\n", LogCheck.History(this).Take(HistoryLines));
+        RunOnUiThread(() => _history.Text = text);
+    });
 }

@@ -6,8 +6,11 @@ internal sealed record LogSummary(long LastId, int NewEntries, DateTimeOffset? L
 
 internal static class NeoReaderLog
 {
-    private static readonly Android.Net.Uri Uri =
-        Android.Net.Uri.Parse("content://com.onyx.kreader.statistics.provider/OnyxStatisticsModel")!;
+    private static readonly Android.Net.Uri Uri = new Android.Net.Uri.Builder()
+        .Scheme(ContentResolver.SchemeContent)!
+        .Authority("com.onyx.kreader.statistics.provider")!
+        .AppendPath("OnyxStatisticsModel")!
+        .Build()!;
 
     public static LogSummary ReadAfter(Context context, long afterId)
     {
