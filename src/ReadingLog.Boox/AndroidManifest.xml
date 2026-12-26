@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="com.onyx.READ_APP_DATA" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <queries>
+    <package android:name="com.onyx.kreader" />
+    <provider android:authorities="com.onyx.kreader.statistics.provider" />
+  </queries>
+  <application android:label="ReadingLog" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light" />
+</manifest>

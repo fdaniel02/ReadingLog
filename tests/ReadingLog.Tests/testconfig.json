@@ -1,0 +1,9 @@
+{
+  "platformOptions": {
+    "Coverlet": {
+      "include": "[ReadingLog]*",
+      "excludeByAttribute": "GeneratedCodeAttribute",
+      "format": "opencover"
+    }
+  }
+}
