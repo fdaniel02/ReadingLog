@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.git/
+.github/
+TestResults/
+tests/
+src/ReadingLog.Boox/
+deploy/
+scripts/
+*.md
+*.code-workspace
+**/appsettings.Development.json
+**/secrets.json
+*.env
